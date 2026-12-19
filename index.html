@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" href="data:,">
+  <title>BACK &amp; FORTH Museum</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three/build/three.module.js",
+        "three/addons/": "./vendor/three/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <canvas id="scene"></canvas>
+  <div id="hud" hidden>
+    <div id="help">ZQSD / WASD / flèches : se déplacer · souris : regarder · clic : cartel · Échap : pause</div>
+    <div id="crosshair"></div>
+    <div id="pick-hint"></div>
+    <div id="room-name"></div>
+    <div id="minimap"></div>
+  </div>
+  <div id="cartel" hidden>
+    <div id="cartel-carte" role="dialog" aria-modal="true" aria-labelledby="cartel-titre">
+      <figure id="cartel-figure">
+        <img id="cartel-img" alt="">
+        <figcaption id="cartel-manque" hidden></figcaption>
+      </figure>
+      <div id="cartel-texte">
+        <p id="cartel-surtitre"></p>
+        <h2 id="cartel-titre"></h2>
+        <div id="cartel-lignes"></div>
+        <p id="cartel-corps"></p>
+        <div id="cartel-blocs"></div>
+        <p id="cartel-source"></p>
+        <button id="cartel-fermer">Fermer</button>
+      </div>
+    </div>
+  </div>
+  <div id="home">
+    <h1 id="home-title">BACK &amp; FORTH Museum</h1>
+    <p id="home-sub">Rétrospective des mouvements, de l'Art nouveau à aujourd'hui</p>
+    <button id="enter">Entrer</button>
+  </div>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

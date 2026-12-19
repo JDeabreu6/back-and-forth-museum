@@ -1,0 +1,3 @@
+Orange : #E5611B
+Rose bonbon : #FF8FB8
+Bleu cobalt : #2B4BDB

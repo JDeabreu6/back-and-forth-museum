@@ -1,0 +1,35 @@
+:root { --noir: #111111; --blanc: #F4F1EA; --pierre: #8C8A84; --accent: #FF5A1F; }
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; background: var(--noir); color: var(--blanc); font-family: Inter, system-ui, sans-serif; overflow: hidden; }
+#scene { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+#home { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; background: rgba(17, 17, 17, 0.88); text-align: center; }
+#home[hidden], #hud[hidden] { display: none; }
+#home-title { font-weight: 500; font-size: 40px; letter-spacing: -0.02em; }
+#home-sub { color: var(--pierre); max-width: 420px; }
+#enter { margin-top: 12px; padding: 12px 28px; font: 500 16px Inter, system-ui, sans-serif; background: var(--accent); color: var(--noir); border: 0; cursor: pointer; }
+#enter:hover { filter: brightness(1.1); }
+#hud { position: fixed; inset: 0; pointer-events: none; font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 12px; }
+#help { position: absolute; left: 24px; top: 24px; color: var(--pierre); }
+#room-name { position: absolute; left: 24px; bottom: 24px; font-size: 14px; letter-spacing: 0.04em; }
+#minimap { position: absolute; right: 24px; bottom: 24px; width: 260px; height: 260px; background: rgba(17,17,17,.55); border-radius: 50%; }
+#crosshair { display: none; position: absolute; left: 50%; top: 50%; width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%; background: var(--blanc); opacity: 0.7; }
+#hud.verrou #crosshair { display: block; }
+#crosshair.actif { width: 10px; height: 10px; margin: -5px 0 0 -5px; background: var(--accent); opacity: 1; }
+#pick-hint { position: absolute; left: 50%; top: calc(50% + 18px); transform: translateX(-50%); color: var(--blanc); text-shadow: 0 0 4px rgba(17, 17, 17, 0.8); }
+#cartel { position: fixed; inset: 0; z-index: 10; display: flex; align-items: center; justify-content: center; background: rgba(17, 17, 17, 0.82); }
+#cartel[hidden], #cartel-figure[hidden], #cartel-img[hidden], #cartel-manque[hidden] { display: none; }
+#cartel-carte { display: flex; gap: 40px; width: calc(100% - 96px); max-width: 1100px; max-height: calc(100% - 96px); padding: 40px; background: var(--blanc); color: var(--noir); }
+#cartel-figure { flex: 1 1 55%; min-width: 0; margin: 0; display: flex; align-items: center; justify-content: center; background: #E8E4D8; }
+#cartel-img { display: block; max-width: 100%; max-height: 70vh; object-fit: contain; }
+#cartel-manque { padding: 24px; text-align: center; font: 13px/1.5 "IBM Plex Mono", ui-monospace, monospace; color: var(--pierre); }
+#cartel-texte { flex: 1 1 45%; min-width: 280px; overflow: auto; display: flex; flex-direction: column; gap: 12px; }
+#cartel-surtitre, .cartel-ligne, .cartel-label, #cartel-source { font: 12px/1.5 "IBM Plex Mono", ui-monospace, monospace; color: var(--pierre); letter-spacing: 0.04em; }
+#cartel-surtitre, .cartel-label { text-transform: uppercase; }
+#cartel-titre { font: 500 28px/1.15 Inter, system-ui, sans-serif; letter-spacing: -0.01em; }
+#cartel-titre.italique { font-style: italic; }
+#cartel-corps, .cartel-bloc p:not(.cartel-label) { font: 15px/1.55 Inter, system-ui, sans-serif; }
+.cartel-bloc { margin-top: 14px; }
+#cartel-fermer { align-self: flex-start; margin-top: auto; padding: 10px 22px; font: 500 14px Inter, system-ui, sans-serif; background: var(--noir); color: var(--blanc); border: 0; cursor: pointer; }
+#help, #room-name { padding: 6px 10px; background: rgba(17, 17, 17, 0.55); }
+#help { left: 16px; top: 16px; }
+#room-name { left: 16px; bottom: 16px; }
